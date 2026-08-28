@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NextGen — A Last-Day Talk</title>
+<style>
+  :root{
+    --blue:#3B7CB4;
+    --purple:#8558c5;
+    --ink:#0d0d0d;
+    --text:#3c3c3c;
+    --text2:#6a6a6a;
+    --line:rgba(60,60,60,.15);
+    --wmuted:rgba(255,255,255,.65);
+    --wmuted2:rgba(255,255,255,.4);
+    --wline:rgba(255,255,255,.15);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;}
+  body{
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:#1a1a1a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .deck{position:relative;width:100vw;height:100vh;}
+  .slide{
+    position:absolute; inset:0;
+    display:none;
+    flex-direction:column;
+    padding:7vh 8vw;
+    color:var(--text);
+    background:#fff;
+  }
+  .slide.active{display:flex;}
+  .slide.dark{background:var(--ink); color:#fff;}
+
+  .kicker{display:flex;align-items:center;gap:14px;margin-bottom:auto;flex:none;}
+  .kicker .num{font-weight:800;font-size:20px;color:var(--blue);}
+  .slide.dark .kicker .num{color:var(--blue);}
+  .kicker .sep{width:1px;height:16px;background:var(--line);}
+  .slide.dark .kicker .sep{background:var(--wline);}
+  .kicker .label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--text2);}
+  .slide.dark .kicker .label{color:var(--wmuted);}
+
+  .body{flex:1; display:flex; flex-direction:column; justify-content:center; gap:22px; max-width:980px;}
+
+  h1{margin:0; font-size:clamp(30px,4.4vw,52px); line-height:1.15; letter-spacing:-.01em; font-weight:800;}
+  .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--purple);}
+  .lede{font-size:19px; line-height:1.55; color:var(--text2); max-width:760px;}
+  .slide.dark .lede{color:var(--wmuted);}
+
+  ul.points{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:12px;}
+  ul.points li{font-size:18px; line-height:1.5; padding-left:26px; position:relative;}
+  ul.points li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--blue);}
+  .slide.dark ul.points li::before{background:var(--blue);}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:32px 48px;}
+  .card{border:1px solid var(--line); border-radius:12px; padding:22px 24px;}
+  .slide.dark .card{border-color:var(--wline); background:rgba(255,255,255,.04);}
+  .card h3{margin:0 0 8px; font-size:18px; font-weight:700;}
+  .card p{margin:0; font-size:15px; line-height:1.5; color:var(--text2);}
+  .slide.dark .card p{color:var(--wmuted);}
+  .card .tag{display:block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--blue); margin-bottom:10px;}
+
+  blockquote{
+    margin:0; padding-left:20px; border-left:3px solid var(--blue);
+    font-size:22px; font-style:italic; font-weight:600; line-height:1.5;
+    color:var(--text);
+  }
+  .slide.dark blockquote{color:#fff; border-left-color:var(--blue);}
+
+  .pill-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .pill{padding:8px 16px; border-radius:999px; border:1px solid var(--line); font-size:14px; font-weight:600;}
+  .slide.dark .pill{border-color:var(--wline); color:#fff;}
+  .pill.solid{background:var(--purple); color:#fff; border-color:var(--purple);}
+
+  .banner{margin-top:6px; padding:24px 28px; background:#e8f0f8; border-radius:12px; border-left:4px solid var(--blue);}
+  .banner p{margin:0; font-size:24px; font-weight:800; color:#1c3a52;}
+
+  .footer{
+    flex:none; display:flex; justify-content:space-between; align-items:center;
+    padding-top:18px; border-top:1px solid var(--line);
+    font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--text2);
+  }
+  .slide.dark .footer{border-color:var(--wline); color:var(--wmuted2);}
+
+  .nav{
+    position:fixed; bottom:22px; left:50%; transform:translateX(-50%);
+    display:flex; align-items:center; gap:14px;
+    background:rgba(20,20,20,.82); color:#fff;
+    padding:8px 14px; border-radius:999px;
+    font-size:13px; z-index:10;
+  }
+  .nav button{
+    background:none; border:1px solid rgba(255,255,255,.3); color:#fff;
+    border-radius:999px; width:30px; height:30px; cursor:pointer; font-size:15px;
+  }
+  .nav button:hover{background:rgba(255,255,255,.15);}
+  .nav .count{font-variant-numeric:tabular-nums; min-width:44px; text-align:center;}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <section class="slide dark active">
+    <div class="kicker"><span class="num">01</span><span class="sep"></span><span class="label">Opening</span></div>
+    <div class="body">
+      <div class="eyebrow">One last thing before I go</div>
+      <h1>AI strategy is a change&#8209;management problem.</h1>
+      <p class="lede">Not just <em>&#8220;what AI features should we build?&#8221;</em> It's about how the way we work is changing.</p>
+      <blockquote>Thank you for trusting junior talent with real autonomy &#8212; that's the thing I most want to leave you with.</blockquote>
+    </div>
+    <div class="footer"><span>NextGen &#8212; a last&#8209;day talk</span><span>01 / 09</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span class="num">02</span><span class="sep"></span><span class="label">Where I started</span></div>
+    <div class="body">
+      <h1>ADP Studio</h1>
+      <p class="lede">Started very practically &#8212; low&#8209;hanging fruit. Product usability issues, fixed one at a time.</p>
+      <div class="grid2" style="grid-template-columns:1fr 1fr;">
+        <ul class="points">
+          <li>Charting</li>
+          <li>Simplifying the core flow</li>
+          <li>Reducing visual overwhelm</li>
+          <li>White space / fewer colors</li>
+        </ul>
+        <ul class="points">
+          <li>A better way to add results, via Figma</li>
+          <li>Exporting</li>
+          <li>Defining problem spaces</li>
+        </ul>
+      </div>
+      <blockquote>But over time, I started asking a much bigger question&#8230;</blockquote>
+    </div>
+    <div class="footer"><span>NextGen &#8212; a last&#8209;day talk</span><span>02 / 09</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="kicker"><span class="num">03</span><span class="sep"></span><span class="label">The reframe</span></div>
+    <div class="body">
+      <h1>What should data exploration look like in an AI&#8209;first world?</h1>
+      <p class="lede"><strong>Not just:</strong> a chatbot beside SQL &#8212; or AI that writes your SQL for you.</p>
+      <ul class="points">
+        <li>AI capabilities still have limitations</li>
+        <li>Data is particularly difficult</li>
+        <li>Reliability, context, and complex analysis are the hard parts</li>
+      </ul>
+      <blockquote>So instead of asking how people should change for AI, I started asking how people are already changing the way they work.</blockquote>
+    </div>
+    <div class="footer"><span>NextGen &#8212; a last&#8209;day talk</span><span>03 / 09</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span class="num">04</span><span class="sep"></span><span class="label">The thesis</span></div>
+    <div class="body">
+      <h1>NextGen Experience</h1>
+      <p class="lede">What should the actual working surface feel like in an AI&#8209;first world?</p>
+      <div class="grid2">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">The way we work is changing</div>
+          <div class="pill-row">
+            <span class="pill">Agents</span><span class="pill">Claude</span><span class="pill">MCP</span>
+            <span class="pill">Terminal</span><span class="pill">Multiple tools / workflows</span>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px; color:var(--text2);">Today's reality</div>
+          <div class="pill-row">
+            <span class="pill">SQL</span><span class="pill">Documentation</span><span class="pill">MCP tools</span>
+            <span class="pill">Query results</span><span class="pill">Excel</span><span class="pill">Slack</span>
+            <span class="pill">Multiple tasks at once</span>
+          </div>
+        </div>
+      </div>
+      <div class="banner"><p>&#8594; Context switching becomes the problem.</p></div>
+    </div>
+    <div class="footer"><span>NextGen &#8212; a last&#8209;day talk</span><span>04 / 09</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span class="num">05</span><span class="sep"></span><span class="label">Show prototype</span></div>
+    <div class="body">
+      <h1>How did ADP Studio become this?</h1>
+      <div class="grid2">
+        <div class="card">
+          <span class="tag">01 &#8212; Guided agentic workflows</span>
+          <h3>Don't make people figure out how to use the agent</h3>
+          <p>Suggested prompts, shortcuts, guided workflows &#8212; help people understand "what can I do next?" and reduce cognitive load.</p>
+          <p style="margin-top:10px; font-style:italic; color:var(--text);">&#8220;The goal isn't just giving users an agent &#8212; it's helping them understand how to work with one.&#8221;</p>
+        </div>
+        <div class="card">
+          <span class="tag">02 &#8212; Multiple screens / windows</span>
+          <h3>Real estate is the biggest pain point</h3>
+          <p>MCP tools, docs, and results, side by side &#8212; seeing multiple pieces of context simultaneously.</p>
+          <p style="margin-top:10px; font-style:italic; color:var(--text);">&#8220;The product needs to support that reality instead of forcing users into one linear workflow.&#8221;</p>
+        </div>
+        <div class="card" style="grid-column:1 / -1;">
+          <span class="tag">03 &#8212; Work directly with the data</span>
+          <h3>A workspace as a playground &#8212; collaborative, flexible, AI&#8209;native</h3>
+          <p>Reduce unnecessary exports to Excel. If the workspace is powerful enough, why leave it? You're not just querying data &#8212; you're working with it.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>NextGen &#8212; a last&#8209;day talk</span><span>05 / 09</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span class="num">06</span><span class="sep"></span><span class="label">PM&#8209;ing NextGen</span></div>
+    <div class="body">
+      <h1>Vision &#8594; execution &#8594; communication</h1>
+      <p class="lede">The last few weeks, helping PM the NextGen experience &#8212; and running into a new set of problems.</p>
+      <div class="grid2">
+        <div class="card"><span class="tag">Collaboration</span><p>Engineering gets richer prototypes. Can they realistically understand and ship everything?</p></div>
+        <div class="card"><span class="tag">Feedback</span><p>Things change quickly. Feedback gets scattered and outdated.</p></div>
+        <div class="card"><span class="tag">Intent</span><p>The prototype shows what &#8212; not always why. Implementation details, decisions, context.</p></div>
+        <div class="card"><span class="tag">Exploration</span><p>Large prototypes put the burden on the viewer &#8212; "click around and figure it out." Leads to more clarification.</p></div>
+      </div>
+    </div>
+    <div class="footer"><span>NextGen &#8212; a last&#8209;day talk</span><span>06 / 09</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="kicker"><span class="num">07</span><span class="sep"></span><span class="label">Spec Mode</span></div>
+    <div class="body">
+      <p class="lede" style="font-style:italic;">And ultimately, I think this is also a PM problem &#8212; because part of our job is communicating intent.</p>
+      <h1>What if <span style="color:var(--purple);">Loom</span> and <span style="color:var(--blue);">Jira</span> had a baby?</h1>
+      <div class="pill-row">
+        <span class="pill">Prototype walkthrough</span>
+        <span class="pill">Product requirements</span>
+        <span class="pill">Implementation context</span>
+        <span class="pill">Collaboration</span>
+      </div>
+      <p class="lede">This is where <strong style="color:#fff;">Spec Mode</strong> comes in.</p>
+    </div>
+    <div class="footer"><span>NextGen &#8212; a last&#8209;day talk</span><span>07 / 09</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span class="num">08</span><span class="sep"></span><span class="label">Spec Mode &#8212; demo</span></div>
+    <div class="body">
+      <h1>A guided way to communicate a prototype</h1>
+      <div class="grid2">
+        <div class="card">
+          <span class="tag">Guided flow / demo mode</span>
+          <p>Dark overlay, focus attention on one area, step&#8209;by&#8209;step guided walkthrough, before &#8594; after.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Jira&#8209;like context</span>
+          <p>User story, details, implementation notes, comments, a point of reference.</p>
+        </div>
+        <div class="card" style="grid-column:1 / -1;">
+          <span class="tag">Collaboration</span>
+          <p>Feedback directly attached to the prototype &#8212; context stays with the design. Potentially synced comments / a lightweight backend later.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>NextGen &#8212; a last&#8209;day talk</span><span>08 / 09</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="kicker"><span class="num">09</span><span class="sep"></span><span class="label">Closing</span></div>
+    <div class="body">
+      <p class="lede">The best features don't need a huge explanation &#8212; the prototype makes the idea tangible. Spec Mode can help with:</p>
+      <div class="pill-row">
+        <span class="pill">Communicating vision</span>
+        <span class="pill">Reducing ambiguity</span>
+        <span class="pill">Capturing feedback</span>
+        <span class="pill">Engineering collaboration</span>
+      </div>
+      <p class="lede">Especially now that more PMs are being asked to bring their own vision to life.</p>
+      <h1 style="font-size:clamp(24px,3vw,34px);">&#8220;I think there's an opportunity to make the way we communicate product vision feel as innovative as the products we're building.&#8221;</h1>
+      <blockquote>So that's the idea I wanted to leave you with.</blockquote>
+    </div>
+    <div class="footer"><span>NextGen &#8212; a last&#8209;day talk</span><span>09 / 09</span></div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="prev" aria-label="Previous">&#8592;</button>
+  <span class="count"><span id="cur">1</span> / <span id="tot">9</span></span>
+  <button id="next" aria-label="Next">&#8594;</button>
+</div>
+
+<script>
+  var slides = document.querySelectorAll('.slide');
+  var i = 0;
+  document.getElementById('tot').textContent = slides.length;
+  function show(n){
+    slides[i].classList.remove('active');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('active');
+    document.getElementById('cur').textContent = i + 1;
+  }
+  document.getElementById('next').onclick = function(){ show(i+1); };
+  document.getElementById('prev').onclick = function(){ show(i-1); };
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') show(i+1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(i-1);
+  });
+</script>
+</body>
+</html>
